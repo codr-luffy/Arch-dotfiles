@@ -1,0 +1,79 @@
+/* ~/.config/rofi/music.rasi
+ * Gruvbox-flavoured theme for rofi-music.sh, tuned to show
+ * album-art thumbnails like a mini Spotify picker.
+ */
+@import     "~/.config/rofi/colors/colors.rasi"
+
+* {
+    background-color: var(background);
+    text-color:       var(foreground);
+    font:              "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width:            420px;
+    background-color: var(background);
+    border:            2px;
+    border-color:      var(selected);
+    border-radius:     10px;
+    padding:           10px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 8px;
+}
+
+inputbar {
+    background-color: var(background-alt);
+    border-radius:     8px;
+    padding:            8px 10px;
+    children: [ prompt, entry ];
+    text-color: var(foreground) ;
+}
+
+prompt {
+    text-color: var(foreground-alt);
+    font:       "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    placeholder: "search...";
+    text-color:  var(foreground);
+}
+
+listview {
+    lines:        8;
+    spacing:      4px;
+    scrollbar:    false;
+    fixed-height: false;
+}
+
+element {
+    padding:        6px 8px;
+    border-radius:  8px;
+    orientation:    horizontal;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:        var(selected);
+}
+
+element selected.normal {
+    background-color: var(background-alt);
+    text-color:        var(selected-alt);
+    border:            0px 0px 0px 3px;
+    border-color:      var(foreground-alt);
+}
+
+element-icon {
+    size:            42px;
+    border-radius:   6px;
+    vertical-align:  0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    padding:        0px 0px 0px 8px;
+}

@@ -1,0 +1,314 @@
+@import url("colors.css");
+* {
+  font-family: "JetBrain Nerd Font Propo", monospace;
+  font-size: 12px;
+  border: none;
+  border-radius: 8px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+window#waybar {
+  background: @bg;
+  color: @fg;
+}
+
+/* ── Spacing fo2 all modules ── */
+
+/* ── Generic module base ── */
+label,
+button {
+  padding: 0px 2px;
+  border-radius: 8px;
+  color: @accent;
+  outline: none;
+  box-shadow: none;
+}
+
+#custom-cpucat {
+  font-family: "Waycat", monospace;
+  font-size: 28px;
+  font-weight: bold;
+  color: @fg;
+}
+#custom-cpucat.sleep {
+  color: @gray;
+}
+#custom-cpucat.calm {
+  color: @fg;
+}
+#custom-cpucat.busy {
+  color: @orange;
+  font-weight: 700;
+}
+/* multi-line label: GTK wraps on literal \n in the text by default,
+       no extra property needed for that */
+/* ── Hover effect (all modules) ── */
+#custom-user,
+#custom-screenshot,
+#custom-cpucat,
+#clock,
+#mpris,
+#bluetooth,
+#network,
+#wireplumber,
+#battery-bat0,
+#battery-bat1,
+#volume,
+#custom-notification,
+#task,
+#media,
+#custom-power {
+  padding: 0px 3px;
+  border-radius: 8px;
+  background: transparent;
+  margin: 0px 2px;
+  min-width: 16px;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+#custom-screenshot:hover,
+#custom-cpucat:hover,
+#media:hover,
+#clock:hover,
+#mpris:hover,
+#bluetooth:hover,
+#network:hover,
+#wireplumber:hover,
+#battery-bat0:hover,
+#battery-bat1:hover,
+#custom-cpu:hover,
+#custom-memory:hover,
+#volume:hover,
+#custom-notification:hover,
+#custom-power:hover {
+  background: @accent-hi;
+  color: @fg;
+  border: 1px solid @accent;
+}
+
+/* ── Workspaces ── */
+#workspaces {
+  padding: 0 2px;
+  margin: 0 4px;
+  font-size: 10px;
+}
+
+#workspaces button {
+  padding: 0px 1px;
+  border-radius: 8px;
+  background: transparent;
+  margin: 0px 3px;
+  min-width: 12px;
+  color: @accent;
+  border: 1px solid transparent;
+}
+
+#workspaces button.active {
+  color: @fg;
+  font-weight: 700;
+  min-width: 36px;
+  background: @bg-alt;
+}
+
+#workspaces button.urgent {
+  color: @bg;
+  background: rgba(243, 139, 168, 0.25);
+}
+
+#workspaces button:hover {
+  color: @accent-hi;
+  box-shadow: none;
+  border: 1px solid @accent;
+  background: @accent-hi;
+}
+
+/* ── Clock ── */
+#clock {
+  color: @fg;
+  font-weight: 500;
+}
+
+#taskbar {
+  padding: 0 6px;
+  margin: 0px 4px;
+}
+
+#taskbar item {
+  padding: 0 18px;
+  margin: 0px 2px;
+  border-radius: 8px;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+#taskbar item:hover {
+  background-color: @accent;
+}
+
+#taskbar item.active {
+  background-color: @bg-alt;
+  border-bottom: 2px solid @blue;
+}
+
+/* ── Bluetooth ── */
+#bluetooth {
+  color: @fg;
+  font-weight: 600;
+}
+
+#bluetooth.connected {
+  color: @blue;
+  font-weight: 600;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+  color: @gray;
+}
+
+/* ── Network ── */
+#network {
+  color: @fg;
+}
+
+#network.disconnected {
+  color: @gray;
+}
+
+/* ── Volume / Wireplumber ── */
+#wireplumber {
+  color: @fg;
+}
+
+#wireplumber.muted {
+  color: @gray;
+}
+
+#pulseaudio-slider {
+  padding: 0px;
+  margin: 0px;
+  margin-left: 8px;
+}
+
+#pulseaudio-slider slider {
+  all: unset;
+  min-height: 0;
+  min-width: 0;
+  opacity: 0;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+#pulseaudio-slider trough {
+  min-height: 4px;
+  min-width: 75px;
+  border-radius: 5px;
+  background: rgba(183, 215, 241, 0.45);
+}
+
+#pulseaudio-slider highlight {
+  min-width: 10px;
+  border-radius: 5px;
+  background: @yellow;
+}
+
+#media {
+  color: @accent;
+}
+
+#custom-media-animation {
+  font-size: 10px;
+  margin-right: 10px;
+  color: @blue;
+}
+
+#custom-media-now-playing {
+  margin-right: 10px;
+}
+
+#custom-media-time {
+  color: @yellow;
+  font-size: 10px;
+}
+/* ── Battery ── */
+#battery-bat0,
+#battery-bat1 {
+  color: @gray;
+  padding: 0px 8px 0px 0px;
+}
+
+#battery-bat0.good,
+#battery-bat1.good {
+  color: @fg;
+}
+
+#battery-bat0.warning,
+#battery-bat1.warning {
+  color: @orange;
+}
+
+#battery-bat0.critical,
+#battery-bat1.critical {
+  color: @red;
+  animation: blink 1s step-start infinite;
+}
+
+#battery-bat0.charging,
+#battery-bat0.plugged,
+#battery-bat1.charging,
+#battery-bat1.plugged {
+  color: @blue;
+}
+
+@keyframes blink {
+  50% {
+    color: transparent;
+  }
+}
+
+/* ── CPU & Memory custom scripts ── */
+#task {
+  color: @fg;
+  font-size: 10px;
+  padding: 0px 0px;
+  border-left: 1px solid rgba(108, 112, 134, 0.25);
+}
+
+#custom-memory,
+#custom-cpu {
+  color: @fg;
+  font-size: 14px;
+  padding: 0px 5px;
+  border: 1px solid transparent;
+}
+
+/* ── Power button ── */
+#custom-power {
+  color: @red;
+  font-size: 10px;
+  padding: 0px 8px;
+  background-color: rgba(225, 71, 60, 0.11);
+}
+
+#custom-power:hover {
+  background: rgba(225, 71, 60, 0.31);
+}
+
+/* ── Tray ── */
+#tray {
+  padding: 0 6px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background: rgba(243, 139, 168, 0.15);
+  border-radius: 6px;
+}

@@ -1,0 +1,11 @@
+/**
+ * Gruvbox Dark - shared/colors.rasi
+ **/
+* {
+    background:      #282828;
+    background-alt:  #3c3836;
+    foreground:      #ebdbb2;
+    selected:        #fabd2f;
+    active:          #8ec07c;
+    urgent:          #fb4934;
+}

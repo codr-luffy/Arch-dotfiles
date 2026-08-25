@@ -1,0 +1,26 @@
+# ~/.config/wallust/wallust.toml
+backend = "wal"
+color_space = "lch"
+
+# palette: dark16 gives better separation between background and color0
+# than plain "dark" - fixes invisible-text issue
+palette = "dark16"
+
+# Forces readable contrast between foreground/background text colors
+check_contrast = true
+
+saturation = 40
+[dark_theme]  # ya jo tera dark/light theme block hai
+threshold = 30   # value badhao agar available hai apne wallust version me
+[templates]
+
+waybar_colors      = { template = "waybar-colors.css",     target = "~/.config/waybar/colors.css" }
+kitty_colors       = { template = "kitty-colors.conf",      target = "~/.config/kitty/colors.conf" }
+hypr_colors        = { template = "hyprland_colors.lua",   target = "~/.config/hypr/colors.lua" }
+rofi_shared_colors = { template = "rofi-shared-colors.rasi", target = "~/.config/rofi/colors/colors.rasi" }
+rofi-wall_changer-colors = { template = "rofi-wall_changer-colors.rasi", target = "~/.config/rofi/colors/colors1.rasi" }
+btop_colors = { template = "btop.theme", target = "~/.config/btop/themes/btop.theme" }
+dunst_colors = { template = "dunstrc", target = "~/.config/dunst/dunstrc"}
+cava-theme = { template = "cava-theme", target = "~/.config/cava/themes/wallust"}
+spf-theme = { template = "spf.toml", target = "~/.config/superfile/theme/spf.toml"}
+base16-nvim = { template = "base16-nvim.lua", target = "~/.cache/wallust/base16-nvim.lua"}

@@ -1,0 +1,54 @@
+code_syntax_highlight = "spf"
+
+#-- Full Screen
+full_screen_fg = '#E0D3DC'
+full_screen_bg = '#0E0E0F'
+
+#-- Gradient
+gradient_color = ['#2C2848', '#263A60']
+
+#-- File Panel
+file_panel_fg = '#E0D3DC'
+file_panel_bg = '#0E0E0F'
+file_panel_border = '#8D818A'
+file_panel_border_active = '#64333E'
+file_panel_top_directory_icon = '#8F4879'
+file_panel_top_path = '#E0D3DC'
+file_panel_item_selected_fg = '#263A60'
+file_panel_item_selected_bg = '#0E0E0F'
+
+#-- Footer
+footer_fg = '#E0D3DC'
+footer_bg = '#0E0E0F'
+footer_border = '#8D818A'
+footer_border_active = '#64333E'
+
+#-- Sidebar
+sidebar_fg = '#E0D3DC'
+sidebar_bg = '#0E0E0F'
+sidebar_title = '#8F4879'
+sidebar_border = '#8D818A'
+sidebar_border_active = '#8F4879'
+sidebar_item_selected_fg = '#263A60'
+sidebar_item_selected_bg = '#0E0E0F'
+sidebar_divider = '#8D818A'
+
+#-- Modals
+modal_fg = '#E0D3DC'
+modal_bg = '#0E0E0F'
+modal_border_active = '#64333E'
+modal_cancel_fg = '#0E0E0F'
+modal_cancel_bg = '#2C2848'
+modal_confirm_fg = '#0E0E0F'
+modal_confirm_bg = '#263A60'
+
+#-- Help Menu
+help_menu_hotkey = '#2C2848'
+help_menu_title = '#8F4879'
+
+#-- Special
+cursor = '#64333E'
+correct = '#263A60'
+error = '#2C2848'
+hint = '#8F4879'
+cancel = '#E0D3DC'

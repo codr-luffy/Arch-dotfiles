@@ -1,0 +1,360 @@
+// ╔══════════════════════════════════════════════════════╗
+// ║         Waybar Config — Gruvbox Vertical Left        ║
+// ║         Compositor: Hyprland                         ║
+// ║         Font: JetBrainsMono Nerd Font
+// ══════════════════════════════════════════════════════╝
+{
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "passthrough": false,
+  "gtk-layer-shell": true,
+  "reload_style_on_change": true,
+  "spacing": 0,
+  "margin-left": 4,
+
+  // ── Modules Layout ──────────────────────────────────
+  "modules-left": ["hyprland/workspaces", "group/task", "custom/screenshot"],
+
+  "modules-center": ["clock", "group/media", "custom/cpucat", "tray"],
+
+  "modules-right": [
+    "group/volume",
+    "bluetooth",
+    "network",
+    "custom/notification",
+    "battery#bat0",
+    "battery#bat1",
+    "custom/power",
+  ],
+
+  // ── User Icon ────────────────────────────────────────
+  // "custom/user": {
+  //   "exec": "echo $(whoami)",
+  //   "format": "Codr_Luffy", //\n<span size='6pt'>{}</span>",
+  //   "interval": "once",
+  //   "tooltip-format": "Codr-Luffy",
+  //   "tooltip": false,
+  //   "on-click": "hyprlock",
+  //   "on-click-right": " kitty --hold -e neofetch",
+  // },
+
+  "image": {
+    "path": "/tmp/waybar_wallpaper.jpg",
+    "on-click": "/home/luffy_codr/.config/hypr/wallpaper.sh",
+    "size": 42,
+    "signal": 8,
+    "tooltip-format": "current wallpaper",
+    "interval": 1,
+  },
+
+  // tray
+  "tray": {
+    "icon-size": 18,
+    "spacing": 10,
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 18,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "ignore-list": [],
+    "app_ids-mapping": {
+      "firefoxdeveloperedition": "firefox",
+    },
+  },
+  "clock": {
+    "interval": 1,
+    "format-alt": "󱑂 {:%H:%M |  %d %B %Y }",
+    "format": "󰸗 {:%A | %H:%M}",
+    "tooltip": true,
+    "tooltip-format": "<span font='JetBrainsMono Nerd Font Propo 10'><b>{:%A, %d %B %Y}</b>\n\n{calendar}</span>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#cdd6f4'><b>{}</b></span>",
+        "days": "<span color='#cdd6f4'>{}</span>",
+        "weeks": "<span color='#89dceb'>W{}</span>",
+        "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>",
+      },
+    },
+    "actions": {
+      "on-click": "mode",
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down",
+    },
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": true,
+    "tooltip-format": "Power Menu",
+    "on-click": "exec ~/.config/rofi/scripts/power.sh",
+    "on-click-right": "systemctl poweroff",
+  },
+  "custom/screenshot": {
+    "format": " ",
+    "tooltip": true,
+    "tooltip-format": "Power Menu",
+    "on-click": "exec ~/.config/rofi/scripts/screenshot.sh",
+  },
+
+  // ── Workspaces ────────────────────────────────────────
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "󰲠",
+      "2": "󰲢",
+      "3": "󰲤",
+      "4": "󰲦",
+      "5": "󰲨",
+      "6": "󰲪",
+      "7": "󰲬",
+      "8": "󰲮",
+      "9": "󰲰",
+      "urgent": "󱓟",
+      "active": "",
+      "default": "󰊠",
+    },
+    "persistent-workspaces": {
+      "*": 3,
+    },
+    "on-click": "activate",
+    "sort-by-number": true,
+    "tooltip": false,
+  },
+
+  // ── Music Player (playerctl) ──────────────────────────
+  // "mpris": {
+  //   "format": "{status_icon}",
+  //   "format-paused": "󰏤",
+  //   "status-icons": {
+  //     "playing": "󰎇",
+  //     "paused": "󰏤",
+  //     "stopped": "󰓛",
+  //   },
+  //   "tooltip-format": "{player_icon}  {title}\n󰟌  {artist}\n󰲸  {album}",
+  //   "tooltip-format-paused": "󰏤  {title} — paused",
+  //   "player-icons": {
+  //     "default": "󰎆",
+  //     "spotify": "󰓇",
+  //     "firefox": "󰈹",
+  //     "chromium": "󰊯",
+  //   },
+  //   "on-click": "playerctl play-pause",
+  //   "on-click-right": "playerctl next",
+  //   "on-scroll-up": "playerctl volume 0.05+",
+  //   "on-scroll-down": "playerctl volume 0.05-",
+  //   "interval": 2,
+  // },
+  //
+  //pet ----->>>>
+  "custom/cpucat": {
+    "exec": "~/.config/waybar/scripts/catloop.sh",
+    "tooltip": true,
+  },
+  // no "interval" — the script streams a new JSON line itself,
+  // waybar just reads each line as it arrives//dev/
+
+  // ── Notification (dunst / swaync) ─────────────────────
+  "custom/notification": {
+    "exec": "~/.config/waybar/scripts/dunst-status.sh",
+    "return-type": "json",
+    "format": "{}",
+    "on-click": "dunstctl set-paused toggle",
+    "on-click-right": "dunstctl history-pop",
+    "escape": true,
+    "tooltip": true,
+    "interval": 2,
+  },
+
+  // ── Bluetooth ─────────────────────────────────────────
+  "bluetooth": {
+    "format": "󰂯",
+    "format-connected": "󰂱",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "tooltip-format": "Bluetooth: {status}",
+    "tooltip-format-connected": "󰂱  {device_alias}\n{device_battery_percentage}%",
+    "tooltip-format-enumerate-connected": "  {device_alias}",
+    "on-click": "kitty --class bluetooth-tui -e bluetuith",
+    "on-click-right": "pkill bluetuith",
+  },
+
+  // ── Network ───────────────────────────────────────────
+  "network": {
+    "format-wifi": "",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭 ",
+    "format-linked": "󰤫",
+    "tooltip-format-wifi": "󰤨  {essid}\n󰓅  {signalStrength}%\n󰕒  {bandwidthUpBytes}   󰇚  {bandwidthDownBytes}",
+    "tooltip-format-ethernet": "󰈀  {ifname}\n  {ipaddr}",
+    "tooltip-format-disconnected": "󰤭  Disconnected",
+    "interval": 5,
+    "on-click": "kitty --title 'Network Manager' nmtui",
+    "on-click-right": "nm-connection-editor",
+  },
+
+  // ── Volume (wireplumber) ──────────────────────────────
+  // "wireplumber": {
+  //   "format": "{icon}",
+  //   "format-muted": "󰝟",
+  //   "format-icons": {
+  //     "default": ["󰕿", "󰖀", "󰕾"],
+  //   },
+  //   "tooltip-format": "󰕾  {volume}%\n  {node_name}",
+  //   "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+  //   "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+  //   "on-scroll-down": "playerctl volume 0.05-",
+  //   "max-volume": 150,
+  //   "scroll-step": 5,
+  // },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "",
+    "format-icons": {
+      "default": ["", ""],
+    },
+    "scroll-step": 1,
+    "ignored-sinks": ["Easy Effects Sink"],
+    "on-click": "pavucontrol",
+  },
+  // "pulseaudio/slider": {
+  //   "min": 0,
+  //   "max": 150,
+  //   "orientation": "horizontal",
+  // },
+  "group/volume": {
+    "orientation": "horizontal",
+    "modules": ["pulseaudio"],
+  },
+  "group/media": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/media-animation",
+      "custom/media-now-playing",
+      "custom/media-time",
+    ],
+  },
+
+  "custom/media-animation": {
+    "exec": "~/.config/waybar/scripts/media-animation.sh",
+    "tooltip": true,
+    "on-click": "playerctl play-pause",
+    "on-click-middle": "playerctl previous",
+    "on-click-right": "playerctl next",
+  },
+  "custom/media-time": {
+    "exec": "~/.config/waybar/scripts/media-time.sh",
+    "escape": true,
+    "interval": 1,
+    "tooltip": true,
+  },
+
+  // ── Battery ───────────────────────────────────────────
+  "battery#bat0": {
+    "interval": 5,
+    "adapter": "AC",
+    "bat": "BAT0",
+    "full-at": 98,
+    "design-capacity": false,
+    "format": "{icon}",
+    "format-charging": " {timeTo}",
+    "format-plugged": "",
+    "format-not-charging": "󱐤 ",
+    "format-full": " ",
+    "format-alt": "{icon} {time}",
+    "format-icons": [" ", " ", " ", " ", " "],
+    "states": {
+      "full": 98,
+      "good": 95,
+      "warning": 30,
+      "critical": 15,
+    },
+    "tooltip": true,
+    "tooltip-format": "{timeTo}\nCapacity: {capacity}%\nPower draw: {power} W",
+    "on-click": "gnome-power-statistics",
+  },
+  "battery#bat1": {
+    "interval": 5,
+    "adapter": "AC",
+    "bat": "BAT1",
+    "full-at": 98,
+    "design-capacity": false,
+    "format": "{icon}",
+    "format-charging": " {timeTo}",
+    "format-plugged": "",
+    "format-not-charging": "󱐤 ",
+    "format-full": " ",
+    "format-alt": "{icon} {time}",
+    "format-icons": [" ", " ", " ", " ", " "],
+    "states": {
+      "full": 98,
+      "good": 95,
+      "warning": 30,
+      "critical": 15,
+    },
+    "tooltip": true,
+    "tooltip-format": "{timeTo}\nCapacity: {capacity}%\nPower draw: {power} W",
+    "on-click": "exec ~/.config/rofi/scripts/battery.sh",
+  },
+
+  // ── CPU ───────────────────────────────────────────────
+  "custom/cpu": {
+    "exec": "~/.config/waybar/scripts/cpu-circle.sh",
+    "return-type": "json",
+    "markup": "pango",
+    "interval": 3,
+    "on-click": "kitty -e btop",
+  },
+  // ── Memory ───────────────────────────────────────────
+  "custom/memory": {
+    "exec": "~/.config/waybar/scripts/mem-circle.sh",
+    "return-type": "json",
+    "markup": "pango",
+    "interval": 5,
+    "on-click": "kitty -e btop",
+  },
+  "group/task": {
+    "orientation": "horizontal",
+    "modules": ["custom/memory", "custom/cpu"],
+  },
+}
+// // ── Clock ─────────────────────────────────────────────
+// "clock": {
+//   "format": "{:%H\n%M}",
+//   "format-alt": "{:%d\n%m\n%y}",
+//   "tooltip-format": "<tt><small>{calendar}</small></tt>",
+//   "calendar": {
+//     "mode": "year",
+//     "mode-mon-col": 3,
+//     "on-scroll": 1,
+//     "on-click-right": "mode",
+//     "format": {
+//       "months": "<span color='#fabd2f'><b>{}</b></span>",
+//       "days": "<span color='#ebdbb2'>{}</span>",
+//       "weeks": "<span color='#83a598'><b>W{}</b></span>",
+//       "weekdays": "<span color='#d3869b'><b>{}</b></span>",
+//       "today": "<span color='#fb4934'><b><u>{}</u></b></span>",
+//     },
+//   },
+//   "actions": {
+//     "on-click-right": "mode",
+//     "on-scroll-up": "shift_up",
+//     "on-scroll-down": "shift_down",
+//   },
+// },
+//
+// "custom/search": {
+// "format": "󰊠",
+// "tooltip-format": "Search with Claude",
+// "on-click": "xdg-open 'https://claude.ai'",
+// "on-click-right": "xdg-open 'https://claude.ai/new'",
+// },
